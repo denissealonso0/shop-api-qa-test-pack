@@ -47,6 +47,3 @@ La colección usa directamente la URL pública base y no requiere variables de e
 - Separé la cobertura diseñada de los resultados ejecutados para no insinuar pruebas que no se han corrido.
 - El servicio de demostración puede cambiar por su cuenta; registra la fecha y la evidencia de la respuesta para dar contexto a los hallazgos.
 
-## Publicar en GitHub
-
-Crea un repositorio público llamado `shop-api-qa-test-pack` y sube esta carpeta. Cuando el repositorio esté publicado, reemplaza esta sección con su URL. No afirmes que existe un enlace de GitHub hasta que el repositorio esté creado.
