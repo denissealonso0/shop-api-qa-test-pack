@@ -1,49 +1,39 @@
-# Proyecto de portafolio QA: pruebas de API de tienda
+# Pruebas de API de una tienda en línea
 
-Proyecto práctico de QA para una API ficticia de tienda en línea. Incluye un plan de pruebas basado en riesgos, casos trazables, una plantilla reutilizable para reportar errores y una colección de Postman importable.
+Proyecto de QA sobre los endpoints de consulta de productos de [DummyJSON](https://dummyjson.com/docs/products), una API pública de demostración. Incluye plan de pruebas, casos de prueba, una colección de Postman con aserciones y una plantilla para reportar errores.
 
-> **Estado de ejecución:** los materiales están preparados, pero las comprobaciones de la API todavía no se han ejecutado desde este espacio. No se afirman errores encontrados ni resultados aprobados. Ejecuta la colección y registra la fecha y las evidencias antes de presentar resultados.
+## Qué se probó
 
-## Resumen del proyecto
+- `GET /products`: listado y paginación (`limit`, `skip`)
+- `GET /products/{id}`: detalle de un producto
+- `GET /products/search?q=...`: búsqueda
+- Casos de borde: `limit=0`, `skip` fuera de rango, búsqueda sin resultados, id inexistente (`999999`) e id no numérico (`abc`)
 
-- **Problema:** los equipos necesitan una forma breve y repetible de comprobar las funciones principales de consulta de productos antes de una publicación.
-- **Objetivo:** validar el listado, la búsqueda, el detalle de productos y la respuesta esperada ante un identificador inexistente.
-- **Rol de QA:** definir el alcance, diseñar casos basados en riesgos, automatizar comprobaciones de API en Postman y documentar errores con pasos reproducibles.
-- **Tecnologías:** Postman, aserciones JavaScript, JSON y Markdown.
-- **Objetivo de prueba:** [API de productos DummyJSON](https://dummyjson.com/docs/products), una API pública de demostración.
+Quedan fuera: autenticación, pagos, rendimiento, seguridad e interfaz.
 
-## Alcance
+## Resultado
 
-**Incluye:** `GET /products`, `GET /products/{id}`, `GET /products/search?q=...`; casos de borde (`limit=0`, `skip` fuera de rango, búsqueda sin resultados, id no numérico); código de estado, estructura JSON, campos obligatorios, restricciones básicas de valores y un caso de producto inexistente.
+Ejecución del 29/11/2026 con el Collection Runner de Postman: 8 solicitudes, 19 aserciones, **19 aprobadas y 0 fallidas**. No se encontraron errores. El detalle está en [`docs/registro-de-ejecucion.md`](docs/registro-de-ejecucion.md).
 
-**No incluye:** autenticación, compra, pagos, consistencia de inventario, rendimiento, seguridad, interfaz web ni garantías de servicio en producción. La API es de demostración y puede cambiar o no estar disponible; registra la fecha y la respuesta al ejecutar las pruebas.
+Es una sola ejecución contra una API de demostración que puede cambiar, por eso el registro incluye fecha y contexto.
 
-## Archivos del repositorio
+## Estructura
 
-- [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md): objetivo, alcance, riesgos, enfoque y criterios de salida.
-- [`docs/casos-de-prueba.csv`](docs/casos-de-prueba.csv): identificadores, pasos, resultados esperados y prioridad.
-- [`docs/plantilla-reporte-de-error.md`](docs/plantilla-reporte-de-error.md): plantilla reproducible y lista de evidencias.
-- [`docs/registro-de-ejecucion.md`](docs/registro-de-ejecucion.md): tabla para registrar fecha, resultados y evidencia de cada ejecución.
-- [`postman/coleccion-pruebas-api-tienda.json`](postman/coleccion-pruebas-api-tienda.json): solicitudes y aserciones listas para importar.
+- [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md): objetivo, alcance, riesgos y criterios de salida
+- [`docs/casos-de-prueba.csv`](docs/casos-de-prueba.csv): 9 casos con pasos, resultado esperado y solicitud asociada
+- [`docs/registro-de-ejecucion.md`](docs/registro-de-ejecucion.md): resultados de la ejecución
+- [`docs/plantilla-reporte-de-error.md`](docs/plantilla-reporte-de-error.md): plantilla para documentar errores
+- [`postman/coleccion-pruebas-api-tienda.json`](postman/coleccion-pruebas-api-tienda.json): colección lista para importar
 
-## Ejecutar las comprobaciones
+## Cómo ejecutarlo
 
-1. Importa el archivo JSON de la colección en Postman.
-2. Ejecuta la colección con Collection Runner de Postman o con `newman run postman/coleccion-pruebas-api-tienda.json`, si Newman está instalado.
-3. Guarda la fecha de ejecución, el entorno, el resumen y los mensajes de las aserciones fallidas en tus notas de portafolio.
-4. Por cada error confirmado, duplica la plantilla de reporte e incluye evidencia de la solicitud y la respuesta, sin datos secretos.
+1. Importa `postman/coleccion-pruebas-api-tienda.json` en Postman.
+2. Pulsa **Run** en la colección. No necesita variables ni credenciales.
+3. Con Newman: `newman run postman/coleccion-pruebas-api-tienda.json`
 
-La colección usa directamente la URL pública base y no requiere variables de entorno.
+## Decisiones
 
-## Descripción para el portafolio
-
-**Pruebas de API para una tienda** es un proyecto de QA enfocado en los endpoints de búsqueda de productos de una API de comercio electrónico de demostración. Definí un alcance acotado y basado en riesgos, documenté casos funcionales y preparé una colección de Postman con aserciones JavaScript para el listado, la búsqueda, el detalle y la respuesta ante un producto inexistente. El entregable es un conjunto reutilizable de pruebas y un flujo para reportar errores. Agrega los resultados después de ejecutar la colección; este repositorio no afirma errores ni resultados que no se hayan verificado.
-
-## Decisiones y desafíos
-
-- Elegí una API pública de demostración para que quienes revisen el proyecto puedan inspeccionar las solicitudes sin credenciales.
-- Limité el alcance a la consulta de productos para que el trabajo sea concreto y revisable.
-- Usé comprobaciones de estructura y límites en vez de depender de nombres o precios que pueden cambiar.
-- Separé la cobertura diseñada de los resultados ejecutados para no insinuar pruebas que no se han corrido.
-- El servicio de demostración puede cambiar por su cuenta; registra la fecha y la evidencia de la respuesta para dar contexto a los hallazgos.
-
+- Usé una API pública para que cualquiera pueda reproducir las pruebas sin credenciales.
+- Acoté el alcance a la consulta de productos para poder cerrarlo completo.
+- Las aserciones validan estructura y tipos, no nombres ni precios, que pueden cambiar.
+- En el caso del id no numérico solo se exige un error 4xx, porque la documentación no define ese comportamiento; el servicio respondió 404.
